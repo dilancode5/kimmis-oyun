@@ -1,0 +1,19 @@
+// Cloudflare Workers ayarı: oyun, www/ klasöründeki statik dosyalardan oluşur.
+// Yayın adresi: https://kimmis.birileriuretiyor.com (eski workers.dev adresi kapalı)
+// worker/index.js yalnızca /kick/* isteklerini karşılar (yayıncı modu, Kick sohbeti).
+// Gizli değişkenler (Cloudflare panelinden "Secret" olarak eklenir): KICK_CLIENT_SECRET, TURN_KEY_ID, TURN_KEY_API_TOKEN.
+{
+  "name": "kimmis",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "kimmis.birileriuretiyor.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./www",
+    "binding": "ASSETS",
+    "run_worker_first": ["/kick/*", "/rooms/*", "/turn"]
+  },
+  "vars": { "KICK_CLIENT_ID": "01M8HYQ7R2W7RJ5J2YKF77W7VK" },
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "KickHub" }, { "name": "ROOMS", "class_name": "RoomDir" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["KickHub"] }, { "tag": "v2", "new_sqlite_classes": ["RoomDir"] }]
+}

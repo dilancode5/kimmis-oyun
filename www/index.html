@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- Güvenlik: sadece oyunun kendi betikleri çalışır; sayfaya sızan HTML betik çalıştıramaz.
+       PeerJS sunucusu, Google Fonts, Cloudflare analiz ve (yalnızca web sitesinde) Google AdSense dışında dış bağlantı yok. file: iOS uygulaması içindir. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file: https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://www.google.com https://adservice.google.com https://fundingchoicesmessages.google.com https://www.googletagservices.com; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com; img-src 'self' file: data: blob: https:; media-src 'self' file: data: blob:; connect-src 'self' file: https://*.peerjs.com wss://*.peerjs.com wss://irc-ws.chat.twitch.tv wss://kimmis.birileriuretiyor.com https://kimmis.birileriuretiyor.com https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://*.doubleclick.net https://www.google.com https://adservice.google.com https://fundingchoicesmessages.google.com https://www.googletagservices.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="apple-itunes-app" content="app-id=6839998316">
+  <meta name="google-adsense-account" content="ca-pub-5069042873948978">
+  <script src="ads.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Kimmiş? – Arkadaşlarınla ücretsiz online tahmin oyunu</title>
+  <meta name="description" content="Kimmiş? (Kimmis): yeni nesil Türk pop gruplarıyla takım halinde oynanan ücretsiz online tahmin oyunu. İndirme yok; oda kur, arkadaşlarını davet et, gizli karakteri ilk sen bul.">
+  <link rel="canonical" href="https://kimmis.birileriuretiyor.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="birileriuretiyor">
+  <meta property="og:title" content="Kimmiş? – Arkadaşlarınla online tahmin oyunu">
+  <meta property="og:description" content="Oda kur, arkadaşlarını çağır, gizli karakteri soru sorarak ilk sen bul. Ücretsiz, indirmeden tarayıcıda.">
+  <meta property="og:url" content="https://kimmis.birileriuretiyor.com/">
+  <meta property="og:image" content="https://kimmis.birileriuretiyor.com/icon-512.png">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Kimmiş?","alternateName":"Kimmis","url":"https://kimmis.birileriuretiyor.com/","description":"Yeni nesil Türk pop gruplarıyla takım halinde oynanan ücretsiz online tahmin oyunu.","genre":["Parti","Tahmin"],"inLanguage":"tr","gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"TRY"},"publisher":{"@type":"Organization","name":"BU · birileriuretiyor","url":"https://birileriuretiyor.com/"}}</script>
+  <meta name="theme-color" id="themeColorMeta" content="#F5F0FF">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kimmiş?">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon-64-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Logo işareti (iki ekranda da kullanılır) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="kimmisMark" viewBox="0 0 120 120">
+      <rect x="44" y="18" width="56" height="78" rx="12" fill="#2f8fff" transform="rotate(12 72 57)"/>
+      <g transform="rotate(-8 54 61)">
+        <rect x="24" y="20" width="60" height="82" rx="13" fill="#ff3f9f"/>
+        <path d="M42 48a12 12 0 1 1 19 9.8c-4.5 3.2-7 5.5-7 11.2" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="54" cy="84" r="5" fill="#ffd23c"/>
+      </g>
+    </symbol>
+    <!-- Arayüz ikonları: 24px ızgara, 2px çizgi (Lucide çizim diliyle) -->
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M18.89 13.23A7 7 0 0 0 19 12v-2M5 10v2a7 7 0 0 0 12 5M15 9.34V5a3 3 0 0 0-5.68-1.33M9 9v3a3 3 0 0 0 5.12 2.12M12 19v3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-music-off" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  </svg>
+
+  <!-- GİRİŞ / LOBİ -->
+  <section id="lobby" class="screen k2">
+    <!-- Hareketli arka plan -->
+    <div class="k2-mesh" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+    <div class="k2-float" aria-hidden="true"><span class="q1">?</span><span class="q2">?</span><span class="s1">✦</span><span class="s2">★</span></div>
+
+    <header class="k2-top">
+      <div class="k2-brand k2-glass"><span class="k2-crown app-logo" aria-hidden="true"></span><b lang="tr">Kimmiş<em>?</em></b></div>
+      <div class="k2-tools">
+        <button type="button" class="k2-icon k2-glass music-toggle" aria-pressed="true" title="Müziği kapat" aria-label="Arka plan müziği"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg></button>
+        <button type="button" id="sfxToggle" class="k2-icon k2-glass" title="Ses efektlerini aç/kapat" aria-label="Ses efektleri"><svg class="ico" aria-hidden="true"><use href="#i-vol"/></svg></button>
+        <button type="button" id="langToggle" class="k2-icon k2-glass lang-toggle" data-no-i18n title="English / Türkçe" aria-label="Dil / Language">EN</button>
+        <button type="button" id="themeToggle" class="k2-icon k2-glass" title="Karanlık/aydınlık mod" aria-label="Karanlık mod"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main class="k2-main">
+      <div class="k2-hero">
+        <div class="pa-cd" aria-hidden="true"></div>
+        <h1 class="k2-title" lang="tr" aria-label="Kimmiş?">Kim<br class="pa-br">miş<span>?</span></h1>
+        <p class="k2-sub">Gizli karakteri soru sorarak ilk sen tahmin et!</p>
+        <a class="appstore-badge" id="appStoreBadge" href="https://apps.apple.com/tr/app/id6839998316" target="_blank" rel="noopener" hidden data-no-i18n>
+          <img src="appstore-tr-tr.svg" alt="App Store'dan İndirin" width="151" height="40">
+        </a>
+      </div>
+
+      <div class="k2-card k2-glass">
+        <div class="pa-spine" aria-hidden="true"><span>KİMMİŞ? · VOL. 1 · KMS-001</span></div>
+        <div id="lobbyMain">
+          <!-- 1. Profil -->
+          <section class="k2-sec">
+            <div class="k2-sec-head"><label for="nameInput">1. Profilini Oluştur</label><span id="charCounter">0/16</span></div>
+            <div class="k2-avatars">
+              <button type="button" class="k2-arrow" data-av="-1" aria-label="Önceki avatar">‹</button>
+              <div id="avatarList" class="k2-avatar-list"></div>
+              <button type="button" class="k2-arrow" data-av="1" aria-label="Sonraki avatar">›</button>
+            </div>
+            <div class="k2-name-row">
+              <input id="nameInput" class="k2-input" maxlength="16" placeholder="Oyuncu adın..." autocomplete="nickname">
+              <button type="button" id="randNameBtn" class="k2-input k2-dice" title="Rastgele isim üret" aria-label="Rastgele isim üret"><svg class="ico" aria-hidden="true"><use href="#i-dice"/></svg></button>
+            </div>
+          </section>
+
+          <hr class="k2-hr">
+
+          <!-- 2. Oda kur / katıl -->
+          <div class="k2-tabs" role="tablist">
+            <button type="button" id="tabCreateBtn" class="on" role="tab">⊕ Oda Kur</button>
+            <button type="button" id="tabJoinBtn" role="tab">➜ Odaya Katıl</button>
+          </div>
+
+          <div id="tabCreate" class="k2-tab">
+            <div class="k2-settings">
+              <div class="k2-set">
+                <label>Tur Sayısı</label>
+                <div class="k2-step"><button type="button" data-step="rounds" data-d="-1" aria-label="Tur sayısını azalt">−</button><span id="roundsDisplay">5 Tur</span><button type="button" data-step="rounds" data-d="1" aria-label="Tur sayısını artır">+</button></div>
+              </div>
+              <div class="k2-set">
+                <label>Oyuncu Limiti</label>
+                <div class="k2-step"><button type="button" data-step="players" data-d="-1" aria-label="Oyuncu limitini azalt">−</button><span id="playersDisplay">4 Kişi</span><button type="button" data-step="players" data-d="1" aria-label="Oyuncu limitini artır">+</button></div>
+              </div>
+            </div>
+            <label class="k2-public"><input type="checkbox" id="publicChk"><span><b>🌍 Herkese açık oda</b><small>Rastgele oyuncular da katılabilir</small></span></label>
+            <button id="createBtn" class="k2-primary">🎮 <span>Odayı Oluştur</span></button>
+          </div>
+
+          <div id="tabJoin" class="k2-tab" hidden>
+            <label class="k2-center-label" for="codeInput">5 Haneli Oda Kodunu Gir</label>
+            <input id="codeInput" class="k2-input k2-code-input" maxlength="5" placeholder="ABC12" autocapitalize="characters" autocomplete="off" spellcheck="false">
+            <button id="joinBtn" class="k2-primary">➜ <span>Odaya Katıl</span></button>
+            <div id="roomList" class="room-list" aria-live="polite"></div>
+          </div>
+          <div class="k2-quick">
+            <button type="button" id="quickBtn" class="k2-quick-btn">⚡ Rastgele oyuna katıl</button>
+            <p id="quickInfo" class="quick-info"></p>
+          </div>
+          <div class="pa-barcode" aria-hidden="true"><i></i><small>KMS-001 · TAKIMLI TAHMİN</small></div>
+        </div>
+
+      <div id="lobbyWaiting" class="room-panel" hidden>
+        <div class="room-left">
+        <p class="muted">Oda kodu:</p>
+        <div class="room-code" id="roomCodeBig">-----</div>
+        <p class="muted small">Bu kodu ya da bağlantıyı arkadaşlarına gönder.</p>
+        <div class="share-row">
+          <button id="shareBtn" class="btn primary">🔗 Daveti Paylaş</button>
+          <button id="copyBtn" class="btn">📋 Kodu Kopyala</button>
+        </div>
+        <label class="notify-row" id="notifyRow">
+          <span><b>🔔 Biri gelince haber ver</b><small>Başka sekmedeyken de ses ve bildirim gelir</small></span>
+          <input type="checkbox" id="notifyChk">
+        </label>
+        <div class="room-people">
+          <h2 class="rp-title">👥 Odadakiler</h2>
+          <ul id="roomPeople"></ul>
+          <p class="muted small">Takımlar, oda sahibi oyunu başlatınca seçilir.</p>
+        </div>
+        </div>
+        <div class="room-right">
+        <div class="timer-set set-row">
+          <span id="setDDTitle">🃏 Kart seti</span>
+          <div class="dd" id="setDD">
+            <button type="button" class="dd-btn" id="setDDBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="setDDTitle setDDLabel">
+              <span id="setDDLabel">TR Pop</span>
+              <svg class="ico chev" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dd-menu" id="setDDMenu" role="listbox" aria-labelledby="setDDTitle" hidden>
+              <button type="button" role="option" data-set="pop"><b>TR Pop</b><small>Türk pop grupları</small></button>
+              <div id="setDDBuiltins" class="dd-group" role="presentation"></div>
+              <div id="setDDMine" class="dd-group" role="presentation"></div>
+              <button type="button" class="dd-edit" data-set="new">＋ Yeni set oluştur</button>
+            </div>
+          </div>
+        </div>
+        <div class="timer-set">
+          <span>🌍 Herkese açık</span>
+          <div class="seg" id="publicSeg">
+            <button type="button" data-pub="0">Kapalı</button>
+            <button type="button" data-pub="1">Açık</button>
+          </div>
+        </div>
+        <p class="muted small public-hint" id="publicHint" hidden>Açık odada sesli sohbet kapalı, sadece hazır setler oynanır ve küfürler gizlenir.</p>
+        <div class="timer-set">
+          <span>🎥 Yayıncı modu</span>
+          <button type="button" class="btn small stream-open" id="streamBtn">Kur</button>
+        </div>
+        <div class="timer-set">
+          <span>🎧 Sesli sohbet</span>
+          <div class="voice">
+            <button type="button" class="btn small vjoin"><svg class="ico" aria-hidden="true"><use href="#i-headphones"/></svg><span>Katıl</span></button>
+            <button type="button" class="btn small vmute" aria-label="Mikrofon" hidden><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></button>
+            <button type="button" class="btn small vleave" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span>Çık</span></button>
+          </div>
+        </div>
+        <details class="room-adv" id="roomAdv">
+          <summary><span class="ra-t">⚙️ Oyun ayarları</span><span class="ra-sum" id="advSum"></span><i class="ra-chev" aria-hidden="true"></i></summary>
+          <div class="ra-body">
+            <div class="timer-set">
+              <span>🔈 Kim kimi duysun</span>
+              <div class="seg" id="voiceSeg">
+                <button type="button" data-mode="all">Herkes</button>
+                <button type="button" data-mode="team">Sadece takım</button>
+                <button type="button" data-mode="off">Kapalı</button>
+              </div>
+            </div>
+            <div class="timer-set">
+              <span>⏱ Soru süresi</span>
+              <div class="seg" id="timerSeg">
+                <button type="button" data-sec="60">1 dk</button>
+                <button type="button" data-sec="90">1,5 dk</button>
+                <button type="button" data-sec="120">2 dk</button>
+                <button type="button" data-sec="0">Süresiz</button>
+              </div>
+            </div>
+            <div class="timer-set">
+              <span>💬 Cevap sonrası süre</span>
+              <div class="seg" id="discussSeg">
+                <button type="button" data-sec="90">1,5 dk</button>
+                <button type="button" data-sec="120">2 dk</button>
+                <button type="button" data-sec="180">3 dk</button>
+                <button type="button" data-sec="0">Süresiz</button>
+              </div>
+            </div>
+          </div>
+        </details>
+        <button id="startBtn" class="btn primary big">▶ Oyunu Başlat</button>
+        <p id="roomHint" class="waiting-dots"></p>
+        <button id="cancelBtn" class="btn ghost small">Odadan çık</button>
+        </div>
+      </div>
+
+        <p id="lobbyMsg" class="lobby-msg" role="status"></p>
+      </div>
+    </main>
+
+    <footer class="k2-foot">
+      <button type="button" id="howBtn" class="k2-glass"><span class="k2-q">?</span> Nasıl Oynanır? <small>⌃</small></button>
+      <span class="foot-links"><a class="contact-link" href="destek.html">Destek</a><a class="contact-link" href="gizlilik.html">Gizlilik</a><a class="contact-link" href="mailto:info@birileriuretiyor.com?subject=Kimmi%C5%9F%3F">İletişim</a></span>
+    </footer>
+  </section>
+
+  <!-- Nasıl oynanır penceresi -->
+  <div id="howModal" class="modal k2-modal" hidden>
+    <div class="k2-glass k2-how">
+      <div class="k2-how-head"><span class="k2-q big">?</span><h3>Nasıl Oynanır?</h3><button type="button" class="k2-x" data-close-how aria-label="Kapat">✕</button></div>
+      <ol class="k2-steps">
+        <li><b>Oda kur, takımını seç</b><span>Biri oda kurar, diğerleri kodla katılır. Oda sahibi başlatınca herkes solda Pembe ya da sağda Mavi takıma geçer (1'e 1 de olur).</span></li>
+        <li><b>Anlatıcını seç</b><span>Her turun başında takımdan gönüllü olan ilk kişi 🎙 anlatıcı olur ve tur boyunca soruları o sorar. 15 sn'de kimse çıkmazsa rastgele seçilir.</span></li>
+        <li><b>Kartlar gelir, gizli kartı oylayın</b><span>Kartlar dağıtılınca her takım 30 saniyede gizli kartını oylar; en çok oy alan kart seçilir.</span></li>
+        <li><b>Evet / Hayır soruları sor</b><span>Sıra takımına gelince anlatıcı soru sorar (ör. “Kız mı?”, “CRUSH üyesi mi?”): yazarak, 🎤 söyleyerek ya da sesli sohbette sorup 🎙 Sesli sordum’a basarak. Rakip takım cevaplar.</span></li>
+        <li><b>Konuşun, kartları indirin</b><span>Cevaptan sonra takımınla 🔒 sohbette konuşup elenen kartları indirin. Tahta takımda ortaktır.</span></li>
+        <li><b>Tahmin et, turu kazan!</b><span>Emin olunca 🎯 Tahmin Et. Doğruysa tur sizin, yanlışsa rakibin. Turların çoğunu alan takım maçı kazanır!</span></li>
+      </ol>
+      <p class="how-contact">İçerik kaldırma talepleri, hata bildirimi ve öneriler için: <a href="mailto:info@birileriuretiyor.com?subject=Kimmi%C5%9F%3F">info@birileriuretiyor.com</a></p>
+      <button type="button" class="k2-primary" data-close-how>Anladım, Oyuna Başla!</button>
+    </div>
+  </div>
+
+  <!-- TAKIM VE ANLATICI SEÇİMİ (kartlar gelmeden önce) -->
+  <section id="stage" class="screen stage" hidden>
+    <header class="stage-top">
+      <div class="k2-brand k2-glass"><span class="k2-crown app-logo" aria-hidden="true"></span><b lang="tr">Kimmiş<em>?</em></b></div>
+      <div class="stage-tools">
+        <div class="voice">
+          <button type="button" class="btn small vjoin" title="Sesli sohbete katıl" aria-label="Sesli sohbete katıl"><svg class="ico" aria-hidden="true"><use href="#i-headphones"/></svg></button>
+          <button type="button" class="btn small vmute" title="Mikrofonu kapat" aria-label="Mikrofon" hidden><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          <button type="button" class="btn small vleave" title="Sesli sohbetten çık" aria-label="Sesli sohbetten çık" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <button type="button" class="btn small settings-btn" title="Ayarlar" aria-label="Ayarlar" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
+        <button type="button" class="btn small exit-btn" data-exit title="Odadan çık"><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span> Çık</span></button>
+      </div>
+    </header>
+    <div class="stage-head">
+      <span id="stageStep" class="stage-step"></span>
+      <h2 id="stageTitle"></h2>
+      <p id="stageSub"></p>
+      <div id="stageTimer" class="stage-timer" hidden><span class="bar"></span><b></b></div>
+    </div>
+    <div class="stage-cols">
+      <div class="sc-team" data-team="A">
+        <h3>🩷 Pembe Takım</h3>
+        <ul id="stA"></ul>
+        <p class="sc-narr" id="stNarrA"></p>
+        <button type="button" class="sc-btn" data-pick-team="A">Pembe'ye geç</button>
+        <button type="button" class="sc-lead" data-lead>🎙 Anlatıcı ben olayım</button>
+      </div>
+      <div class="sc-mid">
+        <h4 id="stMidTitle">Takım seçmeyenler</h4>
+        <ul id="stMid"></ul>
+        <button type="button" class="sc-btn ghost" data-pick-team="">↺ Ortaya dön</button>
+      </div>
+      <div class="sc-team" data-team="B">
+        <h3>💙 Mavi Takım</h3>
+        <ul id="stB"></ul>
+        <p class="sc-narr" id="stNarrB"></p>
+        <button type="button" class="sc-btn" data-pick-team="B">Mavi'ye geç</button>
+        <button type="button" class="sc-lead" data-lead>🎙 Anlatıcı ben olayım</button>
+      </div>
+    </div>
+    <div class="stage-foot">
+      <button type="button" id="stageGo" class="k2-primary">Takımlar hazır ▶</button>
+      <p id="stageHint"></p>
+    </div>
+  </section>
+
+  <!-- OYUN -->
+  <section id="game" class="screen" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="logo-mark app-logo" aria-hidden="true"></span><span class="wordmark" lang="tr">Kimmiş<i>?</i></span></div>
+      <div class="vs">
+        <span id="meName" class="pname"></span>
+        <span class="vs-x">vs</span>
+        <span id="oppName" class="pname"></span>
+        <span id="oppDot" class="dot" title="Bağlantı"></span>
+      </div>
+      <div class="top-actions">
+        <div class="voice">
+          <button type="button" class="btn small vjoin" title="Sesli sohbete katıl" aria-label="Sesli sohbete katıl"><svg class="ico" aria-hidden="true"><use href="#i-headphones"/></svg></button>
+          <button type="button" class="btn small vmute" title="Mikrofonu kapat" aria-label="Mikrofon" hidden><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          <button type="button" class="btn small vleave" title="Sesli sohbetten çık" aria-label="Sesli sohbetten çık" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <button id="mySecretBtn" class="my-secret" title="Takımınızın gizli kartı">
+          <div id="mySecretPh" class="mini-ph"></div>
+          <span id="mySecretLbl">Takım<br>kartı</span>
+        </button>
+        <button type="button" class="btn small settings-btn" title="Ayarlar" aria-label="Ayarlar" aria-haspopup="dialog" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
+        <button type="button" id="exitBtn" class="btn small exit-btn" title="Odadan çık"><svg class="ico" aria-hidden="true"><use href="#i-exit"/></svg><span> Çık</span></button>
+      </div>
+    </header>
+
+    <div class="hud">
+      <div id="roster" class="roster"></div>
+      <div id="status" class="status"></div>
+      <div class="hud-side">
+        <button type="button" id="hudToggle" class="btn hud-toggle" aria-expanded="false" aria-controls="roster" title="Oyuncuları göster"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><svg class="ico chev" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="turnTimer" class="turn-timer" hidden><span class="bar"></span><b class="txt"></b></div>
+        <button id="guessBtn" class="btn guess"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><span>Tahmin Et</span></button>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="board">🃏 Tahta</button>
+      <button class="tab" data-tab="chat">💬 Sohbet <span id="unread" class="badge" hidden>0</span></button>
+    </nav>
+
+    <main class="main" data-tab="board">
+      <section class="board-panel">
+        <div class="table">
+          <div class="opp-area">
+            <div class="opp-head">
+              <span class="board-label"><b id="oppBoardName">Rakip</b>'ın tahtası</span>
+              <span id="oppRemaining" class="count"></span>
+            </div>
+            <div id="oppBoard" class="opp-board"></div>
+          </div>
+          <div class="table-edge"></div>
+        </div>
+        <div class="board-tools">
+          <span class="board-label mine">Senin tahtan</span>
+          <span id="remaining" class="count"></span>
+          <div class="spacer"></div>
+          <button id="resetBtn" class="btn ghost small" title="Kapattığın kartları geri aç">↺ Hepsini aç</button>
+          <button id="narrBtn" class="btn ghost small" hidden>🎙 Sıradaki anlatıcı ben</button>
+        </div>
+        <div id="board" class="board"></div>
+        <div id="specMsg" class="spec-msg" hidden>
+          <div class="spec-eye">👀</div>
+          <h3>Tur devam ediyor</h3>
+          <p>Bu tur bitince oyuna katılacaksın. O zamana kadar sohbetten ve sesli sohbetten takılabilirsin.</p>
+        </div>
+      </section>
+
+      <section class="chat-panel">
+        <h2 class="chat-head"><span>💬</span> Oyun Sohbeti</h2>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form" autocomplete="off">
+          <button type="button" id="scopeBtn" class="btn scope" title="Mesaj kimlere gitsin?" aria-label="Mesaj kimlere gitsin"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></button>
+          <input id="chatInput" aria-label="Sohbet mesajı" maxlength="200" placeholder="Herkese mesaj…" enterkeyhint="send">
+          <button type="button" id="askBtn" class="btn accent" title="Evet/hayır sorusu olarak sor"><svg class="ico" aria-hidden="true"><use href="#i-ask"/></svg><span class="lbl"> Sor</span></button>
+          <button type="submit" class="btn send" title="Sohbet mesajı gönder" aria-label="Gönder"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></button>
+        </form>
+      </section>
+    </main>
+  </section>
+
+  <!-- Sonuç penceresi -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <h2 id="modalTitle"></h2>
+      <p id="modalText" class="muted"></p>
+      <div class="reveal">
+        <figure><div id="revealMine" class="big-ph"></div><figcaption>Takımınızın kartı<br><b id="revealMineName"></b></figcaption></figure>
+        <figure><div id="revealOpp" class="big-ph"></div><figcaption>Rakip takımın kartı<br><b id="revealOppName"></b></figcaption></figure>
+        <figure id="revealGuessFig" class="guess-fig" hidden><div id="revealGuess" class="big-ph"></div><figcaption>❌ Tahmin edilen<br><b id="revealGuessName"></b></figcaption></figure>
+      </div>
+      <div class="modal-actions">
+        <button id="rematchBtn" class="btn primary">🔁 Yeni tur</button>
+        <button id="teamsBtn" class="btn">👥 Takımlar</button>
+        <button id="closeModalBtn" class="btn ghost">Kapat</button>
+        <button id="leaveBtn" class="btn ghost">Çık</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gizli ünlü büyük görünüm -->
+  <div id="secretModal" class="modal" hidden>
+    <div class="modal-card small-card">
+      <p class="muted">Takımınızın gizli kartı — rakip takım bunu bulmaya çalışıyor 🤫</p>
+      <div id="secretBig" class="big-ph secret-big"></div>
+      <h2 id="secretBigName"></h2>
+      <button class="btn" data-close>Tamam</button>
+    </div>
+  </div>
+
+  <!-- Kendi kart seti düzenleyicisi (oda sahibi) -->
+  <div id="setModal" class="modal set-modal" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-card set-card">
+      <div class="set-head">
+        <h2 id="setTitle">Kendi setin</h2>
+        <button type="button" class="k2-x" data-close-set aria-label="Kapat">✕</button>
+      </div>
+      <input id="setName" class="set-name" maxlength="30" placeholder="Set adı (ör. Sınıfımız)" aria-label="Set adı">
+      <p class="set-help">En az 12, en fazla 40 kart. Fotoğraf yükleyebilir ya da isim ve emoji yazarak kart ekleyebilirsin. Set yalnızca bu cihazda saklanır ve sadece odandaki oyunculara gönderilir.</p>
+      <div class="set-add">
+        <label class="btn primary set-file"><input type="file" id="setFiles" accept="image/*" multiple hidden><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg><span>Fotoğraf ekle</span></label>
+        <button type="button" class="btn" id="setAddText">✍️ İsimle ekle</button>
+      </div>
+      <ul id="setCards" class="set-cards" aria-label="Kartlar"></ul>
+      <div class="set-foot">
+        <b id="setCount">0 kart</b>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost small" id="setExport">Dosyaya kaydet</button>
+        <label class="btn ghost small"><input type="file" id="setImport" accept=".json,application/json" hidden>Dosyadan yükle</label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost danger-text" id="setDelete" hidden>Seti sil</button>
+        <button type="button" class="btn ghost" data-close-set>Vazgeç</button>
+        <button type="button" class="btn primary" id="setSave">Kaydet ve kullan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Uygulama içi onay / bilgi penceresi -->
+  <!-- Oyuncu menüsü: şikâyet et / engelle / (oda sahibi) odadan çıkar -->
+  <div id="streamModal" class="modal dialog" hidden role="dialog" aria-modal="true" aria-labelledby="streamTitle">
+    <div class="modal-card small-card stream-card">
+      <h2 id="streamTitle">🎥 Yayıncı modu</h2>
+      <p class="muted dlg-text">Twitch ya da Kick sohbetin oyuna katılır. Oda kodu ekranda gizlenir, izleyiciler odaya dalamaz.</p>
+      <div class="seg" id="streamPlat">
+        <button type="button" data-plat="twitch">Twitch</button>
+        <button type="button" data-plat="kick">Kick</button>
+      </div>
+      <input id="streamChannel" class="dlg-input stream-input" maxlength="25" placeholder="Kanal adın (ör. kanaladi)" aria-label="Kanal adı" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="stream-mode">
+        <span class="sm-title">Sohbet ne yapsın?</span>
+        <div class="seg" id="streamModeSeg">
+          <button type="button" data-smode="help">Takımıma yardım etsin</button>
+          <button type="button" data-smode="vs">Kartımı bulsun</button>
+        </div>
+        <p class="muted small" id="streamModeHint"></p>
+      </div>
+      <p id="streamStatus" class="stream-status" role="status"></p>
+      <div class="pm-actions">
+        <button type="button" class="btn primary" id="streamConnect">Bağlan</button>
+        <button type="button" class="btn" id="streamOff" hidden>Yayıncı modunu kapat</button>
+        <button type="button" class="btn ghost" data-close-stream>Kapat</button>
+      </div>
+    </div>
+  </div>
+  <div id="streamBar" class="stream-bar" hidden aria-live="polite"></div>
+
+  <div id="playerModal" class="modal dialog" hidden role="dialog" aria-modal="true" aria-labelledby="pmName">
+    <div class="modal-card small-card player-menu">
+      <h2 id="pmName">Oyuncu</h2>
+      <p class="muted dlg-text">Bu oyuncuyla ilgili ne yapmak istersin?</p>
+      <div class="pm-actions">
+        <button type="button" class="btn" data-pm="report">🚩 Şikâyet et</button>
+        <button type="button" class="btn" data-pm="block" id="pmBlock">🔇 Engelle</button>
+        <button type="button" class="btn danger" data-pm="kick" id="pmKick" hidden>🚫 Odadan çıkar</button>
+        <button type="button" class="btn ghost" data-pm="cancel">Vazgeç</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dialog" class="modal dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="modal-card small-card">
+      <div id="dlgCard" class="big-ph dlg-card" hidden></div>
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgText" class="muted dlg-text"></p>
+      <input id="dlgInput" class="dlg-input" readonly hidden>
+      <div class="modal-actions">
+        <button id="dlgCancel" class="btn ghost">Vazgeç</button>
+        <button id="dlgOk" class="btn primary">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsPop" class="settings-pop" role="dialog" aria-label="Ayarlar" hidden>
+    <b class="sp-title">Ayarlar</b>
+    <button type="button" class="sp-row" data-sp="music" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg><span>Müzik</span><i class="sw" aria-hidden="true"></i></button>
+    <button type="button" class="sp-row" data-sp="sfx" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-vol"/></svg><span>Ses efektleri</span><i class="sw" aria-hidden="true"></i></button>
+    <button type="button" class="sp-row" data-sp="theme" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span>Karanlık mod</span><i class="sw" aria-hidden="true"></i></button>
+    <button type="button" class="sp-row sp-link stream-open"><span class="sp-emo" aria-hidden="true">🎥</span><span>Yayıncı modu</span><i class="sp-go" aria-hidden="true">›</i></button>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script src="i18n.js"></script>
+  <script src="people.js"></script>
+  <script src="sets.js"></script>
+  <script src="sorular.js"></script>
+  <script src="app.js"></script>
+  <!-- Cloudflare Web Analytics: çerezsiz ziyaretçi sayacı -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0c47ef4106a9406fb994150d6a94b6ff"}'></script>
+</body>
+</html>

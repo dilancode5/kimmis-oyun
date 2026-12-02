@@ -1,0 +1,30 @@
+.DS_Store
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+# iOS
+ios/build/
+xcuserdata/
+DerivedData/
+# Fotoğrafların küçültülmemiş asılları (uygulamaya girmez)
+foto-orijinal/
+# İmzalama anahtarları ve gizli ayarlar asla depoya girmesin
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env*
+
+# Cloudflare aracının yerel dosyaları ve Mac klasör simgesi
+.wrangler/
+Icon?
+
+# Apple/Kick/sertifika anahtarları ve test çıktıları
+*.p8
+*.pem
+*.key
+.playwright-mcp/
